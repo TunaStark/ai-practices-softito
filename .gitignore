@@ -1,3 +1,6 @@
 PLAN.md
 .venv/
 __pycache__/
+
+# RAG example: generated FAISS index (rebuilt on first run)
+LLM/02_rag_qa/index/
