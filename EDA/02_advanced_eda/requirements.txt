@@ -1,0 +1,8 @@
+pandas>=2.2,<4
+seaborn>=0.13,<0.14
+matplotlib>=3.9,<4
+scipy>=1.11,<2
+numpy>=1.26,<3
+# Optional: automated profiling. May fail to import on Python 3.13 (needs pkg_resources);
+# the script guards the import and skips gracefully if unavailable.
+ydata-profiling>=4.6 ; python_version < "3.13"
