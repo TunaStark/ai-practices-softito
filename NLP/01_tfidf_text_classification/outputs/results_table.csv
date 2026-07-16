@@ -1,0 +1,9 @@
+vectorizer,model,features,test_acc,vec_fit_s
+Tfidf(1+2-gram),LogReg,40000,0.8996,12.2
+Tfidf(1+2-gram),LinearSVC,40000,0.8975,12.2
+Tfidf(1-gram),LogReg,27287,0.8891,3.9
+Count(1+2-gram),LogReg,40000,0.8876,11.8
+Tfidf(1-gram),LinearSVC,27287,0.8767,3.9
+Count(1+2-gram),LinearSVC,40000,0.8752,11.8
+Count(1-gram),LogReg,27287,0.8631,3.7
+Count(1-gram),LinearSVC,27287,0.8409,3.7
