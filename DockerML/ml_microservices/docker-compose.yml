@@ -1,0 +1,51 @@
+# Orchestrates the whole demo: two model services + one nginx gateway on a
+# single private network. Only the gateway publishes a host port — the model
+# services stay internal, which is the entire point of the pattern.
+#
+# Run from this directory:  docker compose up --build
+
+services:
+  # ---- Churn model API -----------------------------------------------------
+  churn-service:
+    build:
+      # Context is the repo root (two levels up) so the Dockerfile can COPY the
+      # .joblib out of MachineLearning/. dockerfile path is relative to context.
+      context: ../..
+      dockerfile: DockerML/ml_microservices/churn-service/Dockerfile
+    # NOTE: intentionally NO `ports:` mapping — this service is reachable only
+    # from inside the compose network (via the gateway), never from the host.
+    networks:
+      - ml-net
+    restart: unless-stopped
+
+  # ---- Housing model API ---------------------------------------------------
+  housing-service:
+    build:
+      context: ../..
+      dockerfile: DockerML/ml_microservices/housing-service/Dockerfile
+    networks:
+      - ml-net
+    restart: unless-stopped
+
+  # ---- API gateway (the only public door) ----------------------------------
+  gateway:
+    build:
+      # Small context: just this folder, so `gateway/nginx.conf` resolves.
+      context: .
+      dockerfile: gateway/Dockerfile
+    ports:
+      - "8080:8080"   # host:container — the ONE published port
+    networks:
+      - ml-net
+    depends_on:
+      # Wait until both model services report healthy before routing traffic,
+      # so the first client request doesn't hit a still-loading model.
+      churn-service:
+        condition: service_healthy
+      housing-service:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  ml-net:
+    driver: bridge
