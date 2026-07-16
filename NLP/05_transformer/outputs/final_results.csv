@@ -1,0 +1,9 @@
+technique,test_acc
+TF-IDF,0.8996
+Avg-Embed,0.8432
+RNN,0.7392
+LSTM,0.819
+BiLSTM,0.8536
+BiLSTM+Attn,0.8588
+Scratch-TF,0.8348
+DistilBERT,0.9117
