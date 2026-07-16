@@ -1,0 +1,6 @@
+model,test_acc
+TF-IDF+LogReg (ex01),0.8996
+Avg-Word2Vec+LogReg (ex02),0.8432
+Vanilla RNN,0.73916
+LSTM,0.819
+BiLSTM,0.85364
