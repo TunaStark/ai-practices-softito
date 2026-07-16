@@ -45,6 +45,27 @@ misspelled out-of-vocabulary word where Word2Vec fails (ex. 02), and attention
 weights visibly concentrating on sentiment-bearing words like "wonderful" and
 "awful" (ex. 04).
 
+### 4. EDA — [`EDA/`](EDA/)
+
+| example | dataset | focus |
+|---|---|---|
+| [`01_eda_fundamentals`](EDA/01_eda_fundamentals/) | Titanic | a reusable 7-step EDA checklist (quality → univariate → bivariate → correlations → outliers → findings) |
+| [`02_advanced_eda`](EDA/02_advanced_eda/) | IBM Telco churn | messy real data: dtype traps, missingness analysis (MCAR/MAR), statistical tests, leakage hunt, business findings |
+
+### 5. Machine Learning — [`MachineLearning/`](MachineLearning/)
+
+| # | example | technique | headline result |
+|---|---|---|---|
+| 01 | [`01_supervised_classification`](MachineLearning/01_supervised_classification/) | Pipelines, 4-model bake-off, Optuna, threshold tuning, SHAP | LogisticRegression wins: test AUC 0.841 |
+| 02 | [`02_supervised_regression`](MachineLearning/02_supervised_regression/) | baselines → Ridge/Lasso → gradient boosting, residual diagnostics | LightGBM: RMSE 0.44, R² 0.852 |
+| 03 | [`03_unsupervised`](MachineLearning/03_unsupervised/) | KMeans/DBSCAN/hierarchical segmentation; PCA/t-SNE/UMAP | "at-risk newcomers" segment churns at 53% vs 26.5% base |
+| 04 | [`04_anomaly_detection`](MachineLearning/04_anomaly_detection/) | IsolationForest / LOF / One-Class SVM | precision@8 = 1.00 on corrupted Wine rows |
+
+A fun cross-example insight: on this tabular churn problem the humble logistic
+regression beat XGBoost and LightGBM in a fair 5-fold bake-off — a reminder to
+always include simple baselines. The fitted pipelines from ML 01/02 are saved
+under `models/` and served by the upcoming Docker microservices example.
+
 ## Running the examples
 
 ```bash

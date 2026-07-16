@@ -1,0 +1,18 @@
+{
+  "model": "LightGBM",
+  "raw_feature_names": [
+    "MedInc",
+    "HouseAge",
+    "AveRooms",
+    "AveBedrms",
+    "Population",
+    "AveOccup",
+    "Latitude",
+    "Longitude"
+  ],
+  "target": "MedHouseVal ($100k)",
+  "test_rmse": 0.4404,
+  "test_r2": 0.852,
+  "sklearn_version": "1.9.0",
+  "note": "Feed RAW feature rows; the pipeline scales internally."
+}
