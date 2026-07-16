@@ -1,0 +1,8 @@
+# Hugging Face caches (datasets + model weights) — large, re-downloadable.
+.cache/
+hf_cache/
+# Trainer checkpoints/intermediate state (we keep only the final adapter/).
+outputs/trainer/
+# Python bytecode.
+__pycache__/
+run.log
