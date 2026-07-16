@@ -1,0 +1,7 @@
+# Install PyTorch FIRST with the CUDA wheel on Windows (sentence-transformers needs it):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0
+sentence-transformers==5.6.0
+faiss-cpu==1.14.3
+openai==2.45.0
+numpy==2.4.4

@@ -81,6 +81,27 @@ client ──:8080──> nginx gateway ──> churn-service   (:8000, internal
 
 Run it: `docker compose up --build`, then `python client.py`.
 
+### 7. SLM — [`SLM/01_slm_lora_finetune/`](SLM/01_slm_lora_finetune/)
+
+LoRA fine-tuning of **SmolLM2-360M** on consumer hardware: the raw base model
+(which only predicts next tokens — it rambles and invents fake Q&A) is turned
+into an instruction follower by training **0.9% of its weights** (3.28M params,
+~4 minutes on the GPU). The committed 13 MB adapter is all it takes — clone the
+repo and `python merge_and_chat.py` to chat with it. Before/after generations:
+[`outputs/before_after.md`](SLM/01_slm_lora_finetune/outputs/before_after.md).
+
+### 8. LLM — [`LLM/`](LLM/), local models via Ollama (no API keys)
+
+All three run `qwen2.5:7b-instruct` locally through Ollama's OpenAI-compatible API.
+
+| # | example | what it shows | headline result |
+|---|---|---|---|
+| 01 | [`01_prompt_engineering`](LLM/01_prompt_engineering/) | 5 techniques **measured** on 2 labelled tasks | CoT: math 50→100% at ~7× latency; "expert persona" *hurt* accuracy |
+| 02 | [`02_rag_qa`](LLM/02_rag_qa/) | RAG over this repo's own docs (MiniLM + FAISS), with citations | retrieval hit rate 88% vs answer correctness 62% — the generator, not the retriever, is the bottleneck |
+| 03 | [`03_structured_output_tools`](LLM/03_structured_output_tools/) | pydantic-validated extraction + a hand-written tool-calling agent loop | 6/6 parse success; multi-tool questions traced end to end |
+
+Setup once: install [Ollama](https://ollama.com), then `ollama pull qwen2.5:7b-instruct`.
+
 ## Running the examples
 
 ```bash
