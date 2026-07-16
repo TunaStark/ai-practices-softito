@@ -1,0 +1,16 @@
+# Generated dataset and Spark output
+data/
+
+# Downloaded Hadoop native binaries (auto-fetched by winutils_setup.py on Windows)
+.hadoop/
+
+# Run logs / Spark scratch
+run.log
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Python
+.venv/
+__pycache__/
+*.pyc
