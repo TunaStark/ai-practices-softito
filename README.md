@@ -66,6 +66,21 @@ regression beat XGBoost and LightGBM in a fair 5-fold bake-off — a reminder to
 always include simple baselines. The fitted pipelines from ML 01/02 are saved
 under `models/` and served by the upcoming Docker microservices example.
 
+### 6. Docker — [`DockerML/ml_microservices/`](DockerML/ml_microservices/)
+
+The ML models from examples 5.01/5.02, deployed as microservices: two
+Flask + gunicorn model APIs (pydantic-validated) behind an **nginx API
+gateway**, orchestrated with Docker Compose. Only the gateway publishes a
+port — the model containers are unreachable from the host, which is the
+microservice point. Non-root containers, layer-cached builds, healthchecks.
+
+```
+client ──:8080──> nginx gateway ──> churn-service   (:8000, internal)
+                                └─> housing-service (:8000, internal)
+```
+
+Run it: `docker compose up --build`, then `python client.py`.
+
 ## Running the examples
 
 ```bash
