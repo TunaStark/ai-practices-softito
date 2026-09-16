@@ -1,6 +1,6 @@
-# ai-practices-softito
+# ai-dl-ml-practices
 
-Hands-on examples for each topic of the Softito AI course. Every example is a
+Hands-on examples for each topic of the  AI course. Every example is a
 self-contained folder with its own `README.md`, `requirements.txt`, runnable
 `main.py`, and committed result plots — you can review the results without
 running anything.
@@ -122,4 +122,4 @@ python main.py
 *Timings measured on an NVIDIA RTX 4070 Ti Super (16 GB).
 
 ---
-Made for Softito. Created with love.
+Made for Learning. Created with love.
